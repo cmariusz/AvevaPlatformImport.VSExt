@@ -1,4 +1,16 @@
-# Changelog
+# Change Log
+
+All notable changes to the **CMsoft Import for AVEVA System Platform** extension are documented in this file.
+
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+---
+
+## [1.2.0] - 2026-12-16
+
+- The What's New tab shows what version 1.1 brought - the user manual in VS Code, the S7-GRAPH sequence popup, the
+  graphic preview drawn by the .NET host, the messages at the line of the script; it still showed the first version.
+  No other changes since 1.1.0.
 
 ## [1.1.0] - 2026-12-16
 
