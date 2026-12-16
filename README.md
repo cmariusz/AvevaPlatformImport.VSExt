@@ -3,7 +3,7 @@
 🌐 **[www.cmsoft.com.pl](https://www.cmsoft.com.pl)** — all CMsoft extensions, the shop and contact
 
 <!-- VERSION-BADGE -->
-[![Version](https://img.shields.io/badge/version-1.1.0-blue)](https://marketplace.visualstudio.com/items?itemName=MariuszCzyrnek.aveva-platform-import)
+[![Version](https://img.shields.io/badge/version-1.2.0-blue)](https://marketplace.visualstudio.com/items?itemName=MariuszCzyrnek.aveva-platform-import)
 <!-- /VERSION-BADGE -->
 
 Import AVEVA System Platform 2026 Galaxy templates, instances, QuickScripts and Industrial Graphics into VS Code, edit them and export them back - with Copilot tools, a chat assistant and an MCP server.
