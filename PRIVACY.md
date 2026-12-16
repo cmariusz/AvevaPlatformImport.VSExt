@@ -2,7 +2,7 @@
 
 **Product:** CMsoft Import for AVEVA System Platform — Visual Studio Code extension (`MariuszCzyrnek.aveva-platform-import`)
 **Controller:** Mariusz Czyrnek CM-SOFT, trading as CMsoft, Kornatka 23, 32-410 Dobczyce, Poland, NIP (VAT-ID) PL 894-253-07-59 — `office@cmsoft.com.pl`
-**Version:** 1.0 — 2026-12-10 (applies to extension version 1.0.0 and later)
+**Version:** 1.1 — 2026-12-13 (applies to extension version 1.1.0 and later)
 
 ---
 
@@ -81,29 +81,44 @@ purchase, the activation, refresh, move or cancellation of a license happen
 only when you request them in the license panel or with a license command; the
 panel asks for your consent before an order. The following data may then be
 transmitted to the Licensor (its license server) or to the payment provider
-acting as merchant of record:
+acting as merchant of record.
+
+**Activation token.** An order, a free trial, moving a license to another
+computer and fetching a license bought for this computer send an encrypted
+activation token. It carries the e-mail address you enter, the company and
+country of the order form (when you enter them), the derived hardware
+identifier and the one-way hashes of the four machine characteristics it is
+made of, the operating-system version, the identifier and version of the
+extension, the product, the version and time of the license terms you
+accepted, a random number and the time it was made.
 
 | Data | Purpose | Legal basis (GDPR) |
 | --- | --- | --- |
 | E-mail address you enter | Issuing and delivering the license key, license support | Art. 6(1)(b) — performance of a contract |
 | Company name and country you enter in the order form | Identifying the licensee on the license (the company also appears in the license key), license administration and support | Art. 6(1)(b) |
 | Billing data (entered at the payment provider) | Invoicing, tax obligations | Art. 6(1)(b) and 6(1)(c) |
-| Derived hardware identifier (a one-way hash of machine characteristics — never the raw serial numbers) | Binding each Seat of a license to the workstation it covers, preventing abuse | Art. 6(1)(b) and 6(1)(f) — legitimate interest in protecting against unlicensed use |
-| Product name, extension version, operating-system version, System Platform version installed | Issuing a compatible key, technical support | Art. 6(1)(b) |
+| Derived hardware identifier (a one-way hash of machine characteristics — never the raw serial numbers) and the one-way hashes of the four characteristics it is made of | Binding each Seat of a license to the workstation it covers, preventing abuse | Art. 6(1)(b) and 6(1)(f) — legitimate interest in protecting against unlicensed use |
+| Product name, extension identifier and version, operating-system version (the version of System Platform is not sent) | Issuing a compatible key, technical support | Art. 6(1)(b) |
 | Version of the license terms you accepted and the time of acceptance | Proof that the license terms were accepted before the license was issued | Art. 6(1)(b) and 6(1)(f) — legitimate interest in documenting the contract |
 | License status, activation and deactivation events | Seat management, revocation | Art. 6(1)(b) |
 | E-mail address and hardware identifier sent when the extension fetches a license bought for this computer — *Refresh license status*, and a purchase whose license panel was closed before the payment was confirmed (checked at start-up and when the panel opens, for at most 7 days) | Delivering the purchased license to the computer it was bought for: it is handed out only to a computer holding a Seat of the license and only for an e-mail address the license belongs to; recording that the key reached the extension | Art. 6(1)(b) |
-| License check-in: the license key (license identifier, e-mail address, company, hardware identifier, validity), the derived hardware identifier of the computer at that moment, a random identifier of the VS Code window and the extension version — at every start of the extension, every two hours while it runs, when VS Code closes, when the license panel opens, on *Refresh license status* and once after you enter a key; the license key also when you cancel a subscription, release the license or change its number of Seats (the license server then asks Paddle to change the quantity of your subscription) | Confirming that the license is still valid (renewing its 30-day offline period), delivering renewed keys, showing the plan and renewal status, cancelling the subscription, releasing the license or changing its number of Seats at your request, removing moved or revoked licenses from the computer, detecting the use of one license on more workstations at the same time than it has Seats | Art. 6(1)(b) and 6(1)(f) — legitimate interest in protecting against unlicensed use |
+| License check-in: the license key (license identifier, e-mail address, company, hardware identifier, validity), the derived hardware identifier of the computer at that moment with the one-way hashes of its four parts, an identifier of the VS Code window (a one-way hash of the session identifier VS Code generates at random for each window — it does not identify you) and the extension version — at every start of the extension, every two hours while it runs, when VS Code closes, when you deactivate the license on this computer (the last check-in of this window, without the hardware identifier), when the license panel opens, on *Refresh license status* and once after you enter a key; the license key also when you cancel a subscription, release the license or change its number of Seats (the license server then asks Paddle to change the quantity of your subscription) | Confirming that the license is still valid (renewing its 30-day offline period), delivering renewed keys, showing the plan and renewal status, cancelling the subscription, releasing the license or changing its number of Seats at your request, removing moved or revoked licenses from the computer, detecting the use of one license on more workstations at the same time than it has Seats | Art. 6(1)(b) and 6(1)(f) — legitimate interest in protecting against unlicensed use |
 | Country of the network connection of each check-in, derived on the license server from the IP address (the IP address itself is not stored) | Evidence when a license is used in several places at the same time | Art. 6(1)(f) |
-| Moving a license to another computer (*I already have a license*): the e-mail address, company and country you enter, and the confirmation code sent to the e-mail address of the license | Confirming that you own the license before it is activated on another computer | Art. 6(1)(b) |
-| For a free trial (*Try for free*): the derived hardware identifier and the e-mail address you enter | Granting one free trial per product, computer and e-mail address | Art. 6(1)(f) — legitimate interest in preventing repeated trials |
+| Moving a license to another computer (*I already have a license*): the activation token with the e-mail address, company and country you enter, and the confirmation code sent to the e-mail address of the license | Confirming that you own the license before it is activated on another computer | Art. 6(1)(b) |
+| For a free trial (*Try for free*): the activation token with the derived hardware identifier and the e-mail address, company and country you enter | Granting one free trial per product, computer and e-mail address | Art. 6(1)(f) — legitimate interest in preventing repeated trials |
 
+*Buy online* sends the activation token to the license server and opens its
+pricing page in your browser; the address of that page carries your e-mail
+address and the number the license server gave the order request, so the
+payment page can be filled in and the license delivered to this computer.
 *Order by e-mail* opens a message in your own e-mail program, addressed to the
 Licensor, with your e-mail address, company, country, hardware identifier,
 extension version and the activation token; it is transmitted only if you send
 it. *Copy HWID* and **Generate Activation Token** only copy the token to the
-clipboard. *Deactivate on this computer* sends nothing: it removes the key from
-this computer only.
+clipboard. *Deactivate on this computer* removes the key from this computer and
+sends one last check-in of it (the license key, the identifier of the VS Code
+window, the extension version), which ends this window's check-ins; the Seat
+stays with this computer until you release the license.
 
 **Automated block.** If more workstations use one license at the same time than
 it has Seats, the license server blocks the license automatically (Article 22
