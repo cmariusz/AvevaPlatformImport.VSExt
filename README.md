@@ -3,7 +3,7 @@
 🌐 **[www.cmsoft.com.pl](https://www.cmsoft.com.pl)** — all CMsoft extensions, the shop and contact
 
 <!-- VERSION-BADGE -->
-[![Version](https://img.shields.io/badge/version-1.2.0-blue)](https://marketplace.visualstudio.com/items?itemName=MariuszCzyrnek.aveva-platform-import)
+[![Version](https://img.shields.io/badge/version-1.3.0-blue)](https://marketplace.visualstudio.com/items?itemName=MariuszCzyrnek.aveva-platform-import)
 <!-- /VERSION-BADGE -->
 
 Import AVEVA System Platform 2026 Galaxy templates, instances, QuickScripts and Industrial Graphics into VS Code, edit them and export them back - with Copilot tools, a chat assistant and an MCP server.
@@ -31,7 +31,7 @@ the round trip through the built-in Language Model tools and MCP server.
 | Compile after an export (Always / Ask) — in FREE: **Compile Section** | ⛔ | ✅ |
 | Copilot tools (`aveva_*`), `@aveva` chat participant, MCP server, CLI bridge | ⛔ | ✅ |
 | Prepare Workspace — instructions for AI agents in the workspace | ⛔ | ✅ |
-| Graphic preview — Industrial Graphics drawn from their XML, without a connection | ✅ | ✅ |
+| Graphic editor and preview — Industrial Graphics drawn and edited from their XML, without a connection | ✅ | ✅ |
 | Object editor — templates and instances in the tabs of the IDE's Object Editor, scripts in a QuickScript editor | ✅ | ✅ |
 | Pre-check — what System Platform would refuse, in the Problems panel while you edit and before every export | ✅ | ✅ |
 | S7-GRAPH sequence popup — a Galaxy object, its online chart and its sequence control panel, generated from the TIA Portal export of a GRAPH block | ⛔ | ✅ |
@@ -62,6 +62,15 @@ A Galaxy shows up in four sections, each in the format AVEVA itself uses (the ID
 
 An OI server reads its configuration when it is activated: after an export, deactivate and activate it in the SMC.
 
+**Graphic editor** (FREE, no connection needed): a click on a symbol under `AvevaImport/<galaxy>/Graphics` opens it
+in the **AVEVA Graphic Editor** (or **Open Graphic Editor** in the Explorer menu and the editor title). Select
+elements (click, Shift / Ctrl, a frame), move them with the mouse or the arrow keys, resize them with the handles,
+draw rectangles, rounded rectangles, ellipses and texts, edit a text with a double click, copy and paste (also
+between symbols), duplicate, delete, order and align them, and change their properties, the symbol's description
+and its custom properties in the inspector. Every change is written to the XML of the file - only what it is about
+changes - so Ctrl+Z, save, git and Export work as for any edit; animations are listed and changed in the XML or in
+the Graphic Editor of System Platform.
+
 **Graphic preview** (FREE, no connection needed): open a symbol's XML and click **Open Graphic Preview** in the
 editor title (or right-click the file in the Explorer, or *Reopen Editor With... → AVEVA Graphic Preview*). The
 symbol is drawn as the Graphic Editor shows it and follows your edits before you save them. Point at an element to
@@ -86,7 +95,19 @@ the file at once - Ctrl+Z undoes it, save the file and export it as usual. Click
 instance, its area or container to open it, a linked symbol to see its preview. An instance shows the scripts and
 symbols of its templates as well (read only; open them in the template). **Open in QuickScript editor** (or
 **Edit Object Script...**) opens a script text in an editor with QuickScript highlighting; saving it writes the text
-back into the CSV. Extensions are added or removed in the IDE; their settings can be changed here.
+back into the CSV. Extensions are added or removed in the IDE; their settings can be changed here. A script or value
+locked in a parent template is read only in a derived template and in an instance (change it in the template).
+
+**Instance table** (FREE, no connection needed; as the Process Object View of PCS 7): **Show all instances** in the
+object editor (or **Show All Instances** on a template or instance file in the Explorer) lists every instance of the
+template - *Derived templates* adds those of its derived templates - with the Explorer path in the first column and a
+column per value: object, attributes, I/O, alarms, history and scripts, each group shown or hidden, a filter under
+every column header (`text`, `=exact` with `*` `?`, `!not`, `=` empty, `!` not empty, `>5`, `/regex/`). Edit a cell
+(double click, F2 or typing; paste a block from a spreadsheet; Fill column; Replace), **Add instance** (a copy of the
+selected row), then **Update** writes the changes into the instance files or **Cancel** drops them; **Export
+changed** sends the changed instances to System Platform in one GRLoad and **Delete** removes instances from the
+Galaxy (PRO) and their files. **Save CSV** / **Load CSV** take the table to Excel and back: the cells that differ and
+the rows with new tagnames are staged for Update.
 
 **Pre-check** (FREE, no connection needed): while a file of `Templates`, `Instances`, `Graphics` or
 `Communication` is edited, the Problems panel (source *AVEVA pre-check*) shows what System Platform would refuse or
@@ -167,6 +188,8 @@ for AVEVA System Platform* leads through the first steps.
   `@aveva`. Exports, Deploy and Delete ask for confirmation; the setting
   `avevaPlatformImport.lmTools.autoConfirmExports` turns off the question of the exports only. `aveva_check_files` runs the pre-check (a file, a folder
   or the import folder) before `aveva_export_file`, which refuses a file with errors (`PRECHECK_FAILED`).
+  `aveva_instances_to_csv` and `aveva_instances_from_csv` create and change instances in bulk through a CSV (the
+  instance table): `dryRun` lists the changes, `exportToGalaxy` exports them in one GRLoad.
 - **MCP clients** (Claude Code, Claude Desktop, other agents): the extension
   runs a localhost MCP server (Streamable HTTP, `avevaPlatformImport.mcp.enabled`,
   on by default). The endpoint and its Bearer token are written to

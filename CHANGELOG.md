@@ -6,6 +6,43 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) and 
 
 ---
 
+## [1.3.0] - 2026-12-17
+
+- **The graphic editor** (as the WinCC Unified screen editor of TIA Viewer; FREE, no connection): a symbol under
+  `AvevaImport/<galaxy>/Graphics` opens with a click in **AVEVA Graphic Editor** (also **Open Graphic Editor** in the
+  Explorer menu and the editor title) instead of its XML. Select elements (click, Shift / Ctrl, a frame, Alt for an
+  element of a group), move them with the mouse or the arrow keys, resize them with handles, draw rectangles, rounded
+  rectangles, ellipses and texts from the toolbox, edit a text in place, copy, paste (also into another symbol),
+  duplicate, delete, order, align, distribute and size them; the inspector changes the name, position, size,
+  visibility, lock, transparency, fill, line and text of the selection, the description and custom properties of
+  the symbol, and lists every element and its animations. Each change is applied to the XML by the extension's .NET
+  host and changes only what it is about (new ElementIDs and names, `LastUsedId`); it is a normal edit of the file -
+  Ctrl+Z / Ctrl+Y, save, git - and goes to System Platform with Export. The XML text editor and the preview stay one
+  click away.
+- **The instance table** (as the Process Object View of PCS 7; FREE, no connection): **Show all instances** in the
+  object editor, or **Show All Instances** on a template or instance file in the Explorer, lists every instance of the
+  template - with *Derived templates* also those of the templates derived from it - in one table: the first column is
+  the instance's place in the Explorer, then a column per value (object, attributes, I/O, alarms, history, scripts),
+  in groups to show or hide, with a filter under every column header (text, `=exact` with `*` `?`, `!not`, `=`
+  empty, `!` not empty, `>5`, `/regex/`), sorting, Fill column, Replace, paste from a spreadsheet. Changed cells and
+  new instances (**Add instance**: a copy of the selected row) are marked until **Update** writes them into the
+  instance files (one undoable edit) or **Cancel** drops them; **Export changed** sends them to System Platform in one
+  GRLoad; **Delete** removes instances from the Galaxy (PRO) and their files. A tagname, the object's own definitions
+  and a value locked in a template cannot be changed there. The table is computed by the extension's .NET host.
+- **Instances to and from CSV**: **Save CSV** writes the table as it is shown to a CSV for Excel (the list separator
+  of Windows); **Load CSV** reads it back - the cells that differ and the rows with new tagnames (a copy of the
+  instance in the column *Copy of*, else of the first instance of the template) are staged in the table for Update.
+  What Excel does to a CSV is undone: `;` or tab separators, decimal commas, localized TRUE / FALSE (PRAWDA, WAHR, …).
+  All or nothing: a value locked in a template, an unknown column with a value, a wrong value or a taken tagname is
+  reported with its line and nothing is staged.
+- New tools for Copilot, MCP and the CLI bridge: `aveva_instances_to_csv` (the instances of a template, or chosen
+  columns and instances, to a CSV) and `aveva_instances_from_csv` (create and change instances in bulk from a CSV
+  file or text - `dryRun` first; `exportToGalaxy` exports them in one GRLoad, confirmed in Copilot unless
+  `avevaPlatformImport.lmTools.autoConfirmExports` is on).
+- A script locked in a parent template (`MxLockedInMe` in an ancestor) is read only in the object editor of a derived
+  template or an instance - marked *locked*, with **Open in the template**; the QuickScript editor opens it read only
+  and refuses to save it. Changing it there would leave the instances with a script their template does not match.
+
 ## [1.2.0] - 2026-12-16
 
 - The What's New tab shows what version 1.1 brought - the user manual in VS Code, the S7-GRAPH sequence popup, the
