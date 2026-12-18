@@ -6,6 +6,20 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) and 
 
 ---
 
+## [1.4.0] - 2026-12-18
+
+- **Whole folders in the Project view**: a folder (toolset, area, folder of the Graphic Toolbox) has **Import Folder**
+  and **Export Folder to System Platform** - in its right-click menu and as icons of its row; a section has **Export
+  Folder to System Platform** beside **Import Section**. Until now a folder had no menu and no icons at all.
+- **Export Folder to System Platform** also in the Explorer menu of a folder below a section folder. It sends every
+  file of the folder and its subfolders that belongs to the section, in one operation (one FREE-limited operation,
+  one progress notification with Cancel, one question): a parent template before the templates derived from it, an
+  area before the objects in it. The pre-check runs first - the question names the files with errors and offers to
+  export the others or all; a file System Platform refuses does not stop the rest.
+- **An object of the Project view**: **Open Object File** (the object editor for a template or an instance, the
+  graphic editor for a symbol) and **Export Object to System Platform** (its file), also as an icon beside
+  **Import Object**.
+
 ## [1.3.0] - 2026-12-17
 
 - **The graphic editor** (as the WinCC Unified screen editor of TIA Viewer; FREE, no connection): a symbol under
